@@ -1,0 +1,240 @@
+.adminLoginPage {
+  min-height: 100vh;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  font-family: 'Inter', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.backgroundShapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.shape1 {
+  position: absolute;
+  bottom: -100px;
+  left: -100px;
+  width: 400px;
+  height: 400px;
+  background: #e5e5e5;
+  border-radius: 50% 40% 60% 30%;
+  opacity: 0.6;
+  transform: rotate(45deg);
+}
+
+.shape2 {
+  position: absolute;
+  top: -150px;
+  right: -150px;
+  width: 500px;
+  height: 500px;
+  background: #e5e5e5;
+  border-radius: 40% 60% 50% 30%;
+  opacity: 0.5;
+  transform: rotate(-30deg);
+}
+
+.shape3 {
+  position: absolute;
+  top: 50%;
+  right: -200px;
+  width: 600px;
+  height: 600px;
+  background: #e5e5e5;
+  border-radius: 50% 30% 40% 60%;
+  opacity: 0.4;
+  transform: translateY(-50%) rotate(60deg);
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+  position: relative;
+  z-index: 1;
+}
+
+.container.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.loginCard {
+  background: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 16px;
+  padding: 50px 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 35px;
+  width: 100%;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cardHeader {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.title {
+  font-size: 32px;
+  font-weight: 700;
+  color: #000000;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 1px;
+}
+
+.errorMessage {
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px solid #000000;
+  color: #000000;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.inputWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 18px;
+  font-size: 20px;
+  color: #000000;
+  z-index: 2;
+}
+
+.input {
+  width: 100%;
+  padding: 18px 18px 18px 55px;
+  background: transparent;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  color: #000000;
+  font-size: 15px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+
+.input:focus {
+  outline: none;
+  background: rgba(0, 0, 0, 0.05);
+  border-color: #000000;
+}
+
+.input::placeholder {
+  color: rgba(0, 0, 0, 0.5);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 18px;
+  background: #000000;
+  color: #ffffff;
+  border: 2px solid #000000;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 15px;
+}
+
+.submitButton:hover:not(:disabled) {
+  background: #ffffff;
+  color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.submitButton:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.footer {
+  margin-top: 5px;
+  text-align: center;
+}
+
+.forgotPassword {
+  color: #000000;
+  font-size: 15px;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.forgotPassword:hover {
+  opacity: 0.6;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .loginCard {
+    gap: 25px;
+  }
+
+  .iconContainer {
+    width: 70px;
+    height: 70px;
+  }
+
+  .cartIcon {
+    font-size: 50px;
+  }
+
+  .form {
+    max-width: 100%;
+  }
+
+  .shape1,
+  .shape2,
+  .shape3 {
+    opacity: 0.2;
+  }
+}

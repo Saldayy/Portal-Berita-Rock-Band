@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap');
+
+.loginPage {
+  min-height: 100vh;
+  background: var(--theme-bg-secondary);
+  background-image: 
+    radial-gradient(circle at 20% 30%, var(--theme-overlay) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, var(--theme-overlay) 0%, transparent 40%),
+    radial-gradient(circle at 50% 50%, var(--theme-overlay) 0%, transparent 60%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      var(--theme-overlay) 3px,
+      var(--theme-overlay) 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      var(--theme-overlay) 3px,
+      var(--theme-overlay) 6px
+    );
+  color: var(--theme-text-primary);
+  padding-top: 0;
+  padding-bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 0 40px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.container.loaded {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.backButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: var(--theme-bg-tertiary);
+  color: var(--theme-text-primary);
+  border: 2px solid var(--theme-border-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  margin-bottom: 30px;
+  position: relative;
+}
+
+.backButton:hover {
+  border-color: var(--theme-border);
+  box-shadow: 
+    0 0 10px var(--theme-shadow),
+    0 0 20px var(--theme-shadow);
+  transform: translateX(-5px);
+}
+
+.backIcon {
+  font-size: 14px;
+  transition: transform 0.3s ease;
+}
+
+.backButton:hover .backIcon {
+  transform: translateX(-3px);
+}
+
+.loginCard {
+  background: var(--theme-bg-tertiary);
+  border: 2px solid var(--theme-border-light);
+  padding: 50px 40px;
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.loginCard::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  border: 2px solid var(--theme-border);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+.loginCard:hover {
+  border-color: var(--theme-border);
+  box-shadow: 
+    0 0 30px var(--theme-shadow),
+    0 0 60px var(--theme-shadow);
+}
+
+.loginCard:hover::before {
+  opacity: 1;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+  color: var(--theme-text-primary);
+  text-shadow: 
+    0 0 10px var(--theme-shadow),
+    0 0 20px var(--theme-shadow);
+}
+
+.subtitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  color: var(--theme-text-secondary);
+  font-weight: 400;
+}
+
+.errorMessage {
+  padding: 16px 20px;
+  background: var(--theme-bg-tertiary);
+  border: 2px solid var(--theme-border);
+  color: var(--theme-text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  margin-bottom: 30px;
+  text-align: center;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.passwordHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.forgotPasswordLink {
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  color: var(--theme-text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.forgotPasswordLink:hover {
+  color: var(--theme-text-primary);
+  text-shadow: 0 0 5px var(--theme-shadow);
+}
+
+.label {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--theme-text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.labelIcon {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+.input {
+  width: 100%;
+  padding: 16px 20px;
+  background: var(--theme-bg-tertiary);
+  border: 2px solid var(--theme-border-light);
+  color: var(--theme-text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  border-radius: 0;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--theme-border);
+  box-shadow: 
+    0 0 10px var(--theme-shadow),
+    0 0 20px var(--theme-shadow);
+}
+
+.input::placeholder {
+  color: var(--theme-text-tertiary);
+}
+
+.submitButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 40px;
+  background: var(--theme-bg-tertiary);
+  color: var(--theme-text-primary);
+  border: 2px solid var(--theme-border);
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  margin-top: 10px;
+  box-shadow: 
+    0 0 10px var(--theme-shadow),
+    0 0 20px var(--theme-shadow),
+    0 4px 12px var(--theme-shadow);
+}
+
+.submitButton:hover:not(:disabled) {
+  background: var(--theme-bg-secondary);
+  box-shadow: 
+    0 0 15px var(--theme-shadow),
+    0 0 30px var(--theme-shadow),
+    0 6px 16px var(--theme-shadow);
+  transform: translateY(-2px);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.submitIcon {
+  font-size: 16px;
+}
+
+.footer {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.footerText {
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  color: var(--theme-text-secondary);
+}
+
+.link {
+  color: var(--theme-text-primary);
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-shadow: 0 0 5px var(--theme-shadow);
+}
+
+.link:hover {
+  color: var(--theme-text-primary);
+  text-shadow: 
+    0 0 10px var(--theme-shadow),
+    0 0 20px var(--theme-shadow);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .loginPage {
+    padding: 20px;
+  }
+
+  .loginCard {
+    padding: 40px 30px;
+  }
+
+  .title {
+    font-size: 36px;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,308 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Theme CSS Variables - will be set by ThemeContext (default: white mode) */
+  --theme-bg-primary: #ffffff;
+  --theme-bg-secondary: #f5f5f5;
+  --theme-bg-tertiary: #e5e5e5;
+  --theme-text-primary: #000000;
+  --theme-text-secondary: #333333;
+  --theme-text-tertiary: #666666;
+  --theme-border: rgba(0, 0, 0, 0.2);
+  --theme-border-light: rgba(0, 0, 0, 0.1);
+  --theme-border-dark: rgba(0, 0, 0, 0.3);
+  --theme-overlay: rgba(0, 0, 0, 0.05);
+  --theme-shadow: rgba(0, 0, 0, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Default to white mode - will be overridden by ThemeContext */
+  background-color: #ffffff;
+  color: #000000;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* Smooth theme transitions for elements using CSS variables */
+.theme-transitioning,
+.theme-transitioning *,
+.theme-transitioning *::before,
+.theme-transitioning *::after {
+  transition: 
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* Ensure body and main containers have smooth transitions */
+body,
+#root,
+.min-h-screen {
+  transition: 
+    background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1),
+    color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Remove blue colors from links and focus states */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Remove blue from visited links */
+a:visited {
+  color: inherit;
+}
+
+.font-metal {
+  font-family: 'Metal Mania', cursive;
+  letter-spacing: 0.1em;
+}
+
+@keyframes glowPulse {
+  0%, 100% {
+    text-shadow: 
+      0 0 10px rgba(255, 255, 255, 0.3), 
+      0 0 20px rgba(255, 255, 255, 0.2), 
+      0 0 30px rgba(255, 255, 255, 0.1);
+    opacity: 1;
+  }
+  50% {
+    text-shadow: 
+      0 0 20px rgba(255, 255, 255, 0.5), 
+      0 0 40px rgba(255, 255, 255, 0.4), 
+      0 0 60px rgba(255, 255, 255, 0.3);
+    opacity: 0.9;
+  }
+}
+
+/* Halftone Dot Pattern */
+.halftone-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.4;
+  background-image: 
+    radial-gradient(circle at 1px 1px, var(--theme-text-primary) 0.5px, transparent 0),
+    radial-gradient(circle at 5px 5px, var(--theme-text-primary) 0.5px, transparent 0);
+  background-size: 12px 12px;
+  background-position: 0 0, 6px 6px;
+  mix-blend-mode: normal;
+  pointer-events: none;
+}
+
+/* Texture Overlay */
+.halftone-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      var(--theme-border) 2px,
+      var(--theme-border) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      var(--theme-border) 2px,
+      var(--theme-border) 4px
+    );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Cloud Formations */
+.cloud-formation {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.3;
+  mix-blend-mode: normal;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.cloud-top-left {
+  width: 800px;
+  height: 600px;
+  top: -300px;
+  left: -300px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--theme-text-primary) 0%,
+    var(--theme-text-primary) 30%,
+    var(--theme-text-primary) 50%,
+    transparent 70%
+  );
+  animation: float 20s ease-in-out infinite;
+}
+
+.cloud-top-right {
+  width: 650px;
+  height: 500px;
+  top: -250px;
+  right: -250px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--theme-text-primary) 0%,
+    var(--theme-text-primary) 30%,
+    var(--theme-text-primary) 50%,
+    transparent 70%
+  );
+  animation: float 25s ease-in-out infinite reverse;
+}
+
+.cloud-bottom-left {
+  width: 900px;
+  height: 700px;
+  bottom: -350px;
+  left: -350px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--theme-text-primary) 0%,
+    var(--theme-text-primary) 30%,
+    var(--theme-text-primary) 50%,
+    transparent 70%
+  );
+  animation: float 30s ease-in-out infinite;
+}
+
+.cloud-bottom-right {
+  width: 700px;
+  height: 550px;
+  bottom: -275px;
+  right: -275px;
+  background: radial-gradient(
+    ellipse at center,
+    var(--theme-text-primary) 0%,
+    var(--theme-text-primary) 30%,
+    var(--theme-text-primary) 50%,
+    transparent 70%
+  );
+  animation: float 22s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(20px, -20px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+/* Custom Scrollbar - Lightning/Thunder Style */
+/* Webkit browsers (Chrome, Safari, Edge) */
+*::-webkit-scrollbar {
+  width: 18px !important;
+}
+
+*::-webkit-scrollbar-track {
+  background: #000000 !important;
+  border-left: 1px solid rgba(255, 255, 255, 0.1) !important;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: #ffffff !important;
+  border-left: 4px solid #ffffff !important;
+  border-radius: 0 !important;
+  box-shadow: 
+    0 0 15px rgba(255, 255, 255, 0.6),
+    0 0 30px rgba(255, 255, 255, 0.4),
+    inset 0 0 15px rgba(255, 255, 255, 0.3) !important;
+  position: relative !important;
+  animation: lightningGlow 2s ease-in-out infinite !important;
+  clip-path: polygon(
+    0% 0%,
+    20% 5%,
+    80% 10%,
+    20% 18%,
+    80% 26%,
+    20% 36%,
+    80% 46%,
+    20% 57%,
+    80% 67%,
+    20% 76%,
+    80% 84%,
+    20% 91%,
+    80% 96%,
+    100% 100%,
+    100% 0%
+  ) !important;
+  min-height: 50px !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  box-shadow: 
+    0 0 20px rgba(255, 255, 255, 0.9),
+    0 0 40px rgba(255, 255, 255, 0.7),
+    inset 0 0 20px rgba(255, 255, 255, 0.5);
+  animation: lightningGlow 0.8s ease-in-out infinite;
+}
+
+@keyframes lightningGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 15px rgba(255, 255, 255, 0.6),
+      0 0 30px rgba(255, 255, 255, 0.4),
+      inset 0 0 15px rgba(255, 255, 255, 0.3);
+    opacity: 1;
+  }
+  50% {
+    box-shadow: 
+      0 0 25px rgba(255, 255, 255, 0.9),
+      0 0 50px rgba(255, 255, 255, 0.7),
+      inset 0 0 25px rgba(255, 255, 255, 0.5);
+    opacity: 0.95;
+  }
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #ffffff #000000;
+}
+
+/* Firefox scrollbar styling with lightning effect */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.9) #000000;
+}
+

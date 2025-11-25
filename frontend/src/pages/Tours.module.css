@@ -1,0 +1,610 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+.toursPage {
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  background: var(--theme-bg-secondary);
+  overflow-x: hidden;
+  color: var(--theme-text-primary);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  padding: 0;
+  line-height: 1.6;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading */
+.loadingContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  gap: 20px;
+  color: var(--theme-text-primary);
+}
+
+.loader {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--theme-border-light);
+  border-top-color: var(--theme-text-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Hero Section */
+.heroSection {
+  position: relative;
+  width: 100%;
+  padding: 60px 40px 40px;
+  margin-bottom: 80px;
+  max-width: 1600px;
+  margin-left: auto;
+  margin-right: auto;
+  animation: fadeIn 0.8s ease-out 0.2s both;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.heroCard {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  border-radius: 0;
+  overflow: hidden;
+  border: 2px solid #333333;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  cursor: pointer;
+  background: var(--theme-bg-tertiary);
+  transform: translateY(0);
+  text-decoration: none;
+  color: inherit;
+  box-shadow: 0 8px 32px var(--theme-shadow);
+}
+
+.heroCard:hover {
+  transform: translateY(-10px);
+  border-color: var(--theme-border);
+  box-shadow: 0 16px 48px var(--theme-shadow);
+}
+
+.heroImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 450px;
+  overflow: hidden;
+}
+
+.heroImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.heroCard:hover .heroImage {
+  transform: scale(1.05);
+}
+
+.heroGradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 70%;
+  background: linear-gradient(to top, var(--theme-bg-primary) 0%, var(--theme-overlay) 50%, transparent 100%);
+  pointer-events: none;
+}
+
+.heroBadge {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--theme-text-primary);
+  color: var(--theme-bg-primary);
+  padding: 8px 20px;
+  border-radius: 0;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border: 2px solid var(--theme-border);
+  z-index: 2;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  box-shadow: 0 2px 8px var(--theme-shadow);
+}
+
+.heroCard:hover .heroBadge {
+  background: var(--theme-bg-primary);
+  color: var(--theme-text-primary);
+  border-color: var(--theme-border-dark);
+  box-shadow: 0 4px 12px var(--theme-shadow);
+}
+
+.heroContent {
+  position: relative;
+  padding: 60px 50px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--theme-bg-tertiary);
+  border-left: 1px solid var(--theme-border-light);
+}
+
+.heroTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--theme-text-primary);
+  letter-spacing: -2px;
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: translateY(0);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 4px var(--theme-shadow);
+}
+
+.heroCard:hover .heroTitle {
+  transform: translateY(-5px);
+  color: var(--theme-text-primary);
+}
+
+.heroVenue {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-family: 'Inter', sans-serif;
+  transform: translateY(0);
+  transition: all 0.4s ease;
+  display: inline-block;
+  padding: 8px 0;
+  border-bottom: 2px solid var(--theme-border);
+  width: 100%;
+  text-shadow: 1px 1px 2px var(--theme-shadow);
+}
+
+.heroCard:hover .heroVenue {
+  border-bottom-color: var(--theme-border-dark);
+  color: var(--theme-text-primary);
+  transform: translateY(-2px);
+}
+
+.heroExcerpt {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--theme-text-primary);
+  margin-bottom: 24px;
+  font-style: italic;
+  transform: translateY(0);
+  transition: transform 0.4s ease;
+  text-shadow: 1px 1px 2px var(--theme-shadow);
+}
+
+.heroCard:hover .heroExcerpt {
+  transform: translateY(0);
+}
+
+.heroMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 0;
+}
+
+.heroMetaItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  color: var(--theme-text-primary);
+  font-weight: 500;
+}
+
+.heroIcon {
+  font-size: 18px;
+  color: var(--theme-text-primary);
+  flex-shrink: 0;
+}
+
+.heroPrice {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  margin-top: 12px;
+  font-family: 'Inter', sans-serif;
+  padding: 12px 24px;
+  background: var(--theme-overlay);
+  border: 3px solid var(--theme-border-light);
+  display: inline-block;
+  width: fit-content;
+  transition: all 0.3s ease;
+}
+
+.heroCard:hover .heroPrice {
+  background: var(--theme-overlay);
+  border-color: var(--theme-border);
+}
+
+
+/* Main Container */
+.mainContainer {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 40px 50px;
+  animation: fadeIn 0.8s ease-out 0.6s both;
+}
+
+/* Tours Grid - Vertical Card Layout */
+.toursGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  gap: 30px;
+  position: relative;
+}
+
+/* Tour Card - Vertical Card Layout */
+.tourCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--theme-bg-tertiary);
+  border: 2px solid #333333;
+  border-radius: 0;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  animation: tourEntry 0.8s ease-out both;
+  transform-origin: center;
+  box-shadow: 0 4px 16px var(--theme-shadow);
+}
+
+@keyframes tourEntry {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tourCard:hover {
+  transform: translateY(-8px);
+  border-color: var(--theme-border);
+  background: var(--theme-bg-tertiary);
+  z-index: 10;
+  box-shadow: 0 12px 32px var(--theme-shadow);
+}
+
+/* Card Image */
+.cardImageWrapper {
+  position: relative;
+  width: 100%;
+  height: 280px;
+  overflow: hidden;
+  background: var(--theme-bg-tertiary);
+  transition: transform 0.5s ease;
+}
+
+.tourCard:hover .cardImageWrapper {
+  transform: scale(1.03);
+}
+
+.cardImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(100%);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tourCard:hover .cardImage {
+  transform: scale(1.1);
+}
+
+.cardOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--theme-overlay) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Card Content */
+.cardContent {
+  padding: 28px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex-grow: 1;
+  background: var(--theme-bg-tertiary);
+  position: relative;
+  overflow: hidden;
+}
+
+.cardTitle {
+  font-family: 'Inter', sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: var(--theme-text-primary);
+  letter-spacing: -0.5px;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.tourCard:hover .cardTitle {
+  color: var(--theme-text-primary);
+}
+
+.cardVenue {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.venueName {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.venueLocation {
+  font-size: 14px;
+  color: var(--theme-text-primary);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.cardDate {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 15px;
+  color: var(--theme-text-primary);
+}
+
+.cardExcerpt {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--theme-text-primary);
+  font-weight: 400;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-style: normal;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.tourCard:hover .cardExcerpt {
+  color: var(--theme-text-primary);
+}
+
+.cardMeta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--theme-border-light);
+  gap: 16px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.tourCard:hover .cardMeta {
+  border-top-color: var(--theme-border);
+}
+
+.cardPrice {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+.tourCard:hover .cardPrice {
+  color: var(--theme-text-primary);
+}
+
+.cardTime {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--theme-text-primary);
+  font-weight: 500;
+}
+
+.cardIcon {
+  font-size: 16px;
+  color: var(--theme-text-primary);
+  flex-shrink: 0;
+}
+
+
+/* Pagination */
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 60px;
+  padding: 20px 0;
+}
+
+.paginationButton {
+  padding: 12px 24px;
+  border: 2px solid var(--theme-border);
+  background: var(--theme-bg-secondary);
+  border-radius: 0;
+  color: var(--theme-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  transform: translateY(0);
+}
+
+.paginationButton:hover:not(:disabled) {
+  background: var(--theme-text-primary);
+  color: var(--theme-bg-primary);
+  transform: scale(1.08) translateY(-3px);
+}
+
+.paginationButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.paginationNumbers {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.paginationNumber {
+  padding: 12px 18px;
+  border: 2px solid var(--theme-border);
+  background: var(--theme-bg-secondary);
+  border-radius: 0;
+  color: var(--theme-text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  transform: translateY(0);
+}
+
+.paginationNumber:hover {
+  background: var(--theme-text-primary);
+  color: var(--theme-bg-primary);
+  transform: scale(1.05);
+}
+
+.paginationNumber.active {
+  background: var(--theme-text-primary);
+  color: var(--theme-bg-primary);
+  border-color: var(--theme-border);
+  font-weight: 700;
+  transform: scale(1.05);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .toursGrid {
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .heroCard {
+    grid-template-columns: 1fr;
+  }
+
+  .heroImageWrapper {
+    min-height: 350px;
+  }
+
+  .heroContent {
+    border-left: none;
+    border-top: 1px solid var(--theme-border-light);
+    padding: 40px 35px;
+  }
+
+  .heroTitle {
+    font-size: 48px;
+  }
+
+  .heroVenue {
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .heroSection {
+    padding: 40px 20px 30px;
+  }
+
+  .heroContent {
+    padding: 35px 25px;
+  }
+
+  .heroTitle {
+    font-size: 36px;
+  }
+
+  .heroVenue {
+    font-size: 16px;
+  }
+
+  .mainContainer {
+    padding: 0 20px 40px;
+  }
+
+  .toursGrid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cardContent {
+    padding: 24px 20px 20px;
+  }
+
+  .cardTitle {
+    font-size: 22px;
+  }
+
+  .cardImageWrapper {
+    height: 240px;
+  }
+
+  .pagination {
+    flex-wrap: wrap;
+  }
+}
+

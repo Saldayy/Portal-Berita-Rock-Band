@@ -1,0 +1,260 @@
+.faqPage {
+  min-height: 100vh;
+  background: var(--theme-bg-secondary);
+  color: var(--theme-text-primary);
+  padding-top: 160px;
+  padding-bottom: 80px;
+  font-family: 'Inter', sans-serif;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.faqPage.loaded {
+  opacity: 1;
+}
+
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.titleSection {
+  position: relative;
+  margin-bottom: 80px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.titleBox {
+  background: var(--theme-bg-primary);
+  padding: 20px 40px;
+  display: inline-block;
+  position: relative;
+  z-index: 2;
+  border: 1px solid var(--theme-border);
+}
+
+.subtitleBox {
+  background: var(--theme-bg-primary);
+  padding: 15px 35px;
+  display: inline-block;
+  position: relative;
+  margin-left: 60px;
+  z-index: 1;
+  border: 1px solid var(--theme-border);
+}
+
+.mainTitle {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.2;
+}
+
+
+.subTitle {
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--theme-text-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Inter', sans-serif;
+  line-height: 1.2;
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  background: var(--theme-bg-tertiary);
+  padding: 60px 50px;
+  border: 1px solid var(--theme-border-light);
+  position: relative;
+  z-index: 1;
+}
+
+.faqContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.faqItem {
+  background: transparent;
+  border: 1px solid var(--theme-border-light);
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+.faqItem:hover {
+  border-color: var(--theme-border);
+}
+
+.faqItem.open {
+  border-color: var(--theme-border-dark);
+}
+
+.faqQuestion {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 35px;
+  background: transparent;
+  border: none;
+  color: var(--theme-text-primary);
+  text-align: left;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.faqQuestion:hover {
+  background: var(--theme-overlay);
+  color: var(--theme-text-primary);
+}
+
+.questionText {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.chevronIcon {
+  font-size: 16px;
+  color: var(--theme-text-primary);
+  transition: transform 0.3s ease;
+  flex-shrink: 0;
+}
+
+.faqAnswer {
+  padding: 0 35px 30px 35px;
+  color: var(--theme-text-secondary);
+  line-height: 1.8;
+  font-size: 16px;
+  animation: fadeIn 0.3s ease;
+  border-top: 1px solid var(--theme-border-light);
+  margin-top: 0;
+  padding-top: 25px;
+  text-align: justify;
+}
+
+.faqAnswer p {
+  margin: 0;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.contactSection {
+  margin-top: 40px;
+  text-align: center;
+  padding-top: 40px;
+  border-top: 1px solid var(--theme-border-light);
+}
+
+.contactText {
+  font-size: 16px;
+  color: var(--theme-text-secondary);
+  margin: 0;
+  font-weight: 400;
+  text-align: justify;
+}
+
+.contactLink {
+  color: var(--theme-text-primary);
+  text-decoration: underline;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.contactLink:hover {
+  opacity: 0.7;
+}
+
+@media (max-width: 768px) {
+  .faqPage {
+    padding-top: 140px;
+    padding-bottom: 60px;
+  }
+
+  .container {
+    padding: 0 20px;
+  }
+
+  .titleSection {
+    margin-bottom: 50px;
+    gap: 15px;
+  }
+
+  .titleBox {
+    padding: 15px 25px;
+  }
+
+  .subtitleBox {
+    padding: 12px 25px;
+    margin-left: 30px;
+  }
+
+  .mainTitle {
+    font-size: 28px;
+    letter-spacing: 2px;
+  }
+
+  .subTitle {
+    font-size: 20px;
+    letter-spacing: 1.5px;
+  }
+
+  .content {
+    padding: 40px 25px;
+    gap: 30px;
+  }
+
+  .faqContainer {
+    gap: 15px;
+  }
+
+  .faqQuestion {
+    padding: 20px 25px;
+    font-size: 16px;
+  }
+
+  .faqAnswer {
+    padding: 0 25px 20px 25px;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .contactSection {
+    margin-top: 30px;
+    padding-top: 30px;
+  }
+
+  .contactText {
+    font-size: 14px;
+  }
+}

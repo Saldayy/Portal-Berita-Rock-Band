@@ -1,0 +1,12 @@
+.rectangleDiv {
+  width: 100%;
+  height: 1017px;
+  position: relative;
+  background: linear-gradient(184.58deg, #f3a797 3.65%, #95847d 62.51%);
+}
+
+body {
+  margin: 0;
+  line-height: normal;
+}
+

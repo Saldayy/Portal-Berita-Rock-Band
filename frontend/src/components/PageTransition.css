@@ -1,0 +1,49 @@
+.page-transition {
+  width: 100%;
+  min-height: calc(100vh - 200px);
+  transition: opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  will-change: opacity, transform;
+}
+
+.page-transition-entering {
+  opacity: 0;
+  transform: translateY(6px);
+  animation: fadeInUp 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.page-transition-exiting {
+  opacity: 1;
+  animation: fadeOut 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+/* Smooth scroll behavior for all pages */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Prevent layout shift during transitions */
+.page-transition > * {
+  will-change: opacity, transform;
+}
